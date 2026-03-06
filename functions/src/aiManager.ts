@@ -1,5 +1,9 @@
 import * as admin from "firebase-admin";
 import fetch from "node-fetch";
+import { HttpsProxyAgent } from "https-proxy-agent";
+
+const PROXY_URL = process.env.https_proxy || process.env.HTTPS_PROXY || process.env.http_proxy;
+const fetchAgent = PROXY_URL ? new HttpsProxyAgent(PROXY_URL) : undefined;
 import {
   AiAnalysis,
   AiRecommendation,
@@ -54,6 +58,7 @@ async function callGemini(prompt: string): Promise<string> {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
     timeout: 30000,
+    agent: fetchAgent,
   });
 
   if (!res.ok) {
