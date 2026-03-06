@@ -1,0 +1,26 @@
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+.firebaserc.local
+
+# Node
+node_modules/
+functions/node_modules/
+functions/lib/
+npm-debug.log
+.npm/
+
+# Environment
+.env
+.env.local
+*.local
+
+# TypeScript
+*.js.map
+*.d.ts
+
+# IDE
+.idea/
+.vscode/
+*.swp

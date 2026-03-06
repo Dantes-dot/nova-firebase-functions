@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only authenticated users and service accounts can read
+    match /bots/{botId} {
+      allow read: if request.auth != null;
+      allow write: if false; // Only written by Cloud Functions
+    }
+    match /trades/{tradeId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /aiAnalysis/{analysisId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /profitManager/{docId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /riskManager/{docId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /signals/{signalId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}
